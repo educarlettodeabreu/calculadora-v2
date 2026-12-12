@@ -37,7 +37,9 @@ function Teclado(props) {
     <div className="grid">
       {botoes.map((num) => (
         <button
+          type="button"
           key={num}
+          data-tecla={num}
           className={tipos[num] || `numero`}
           onClick={() => props.aoClicar(num)}
         >
