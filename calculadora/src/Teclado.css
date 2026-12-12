@@ -1,0 +1,67 @@
+#calculadora .grid {
+  display: grid;
+  grid-template: repeat(5, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  gap: 0.2rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+#calculadora .grid button, #calculadora #display button {
+  --key-top: #3f4448;
+  --key-bottom: #292d30;
+  --bevel-light: #545a5f;
+  --bevel-dark: #151718;
+  min-width: 0;
+  padding: 0.15rem;
+  border: 2px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  border-radius: 0.22rem;
+  background: linear-gradient(var(--key-top), var(--key-bottom));
+  box-shadow: inset 0 1px #ffffff16, 0 1px 1px #0006;
+  font-weight: 650;
+  transition: filter 100ms ease;
+}
+
+#calculadora .grid button {
+  font-size: clamp(1.03rem, 3.2vw, 1.6rem);
+}
+
+#calculadora .grid .operador {
+  --key-top: #435660;
+  --key-bottom: #2d3c42;
+  --bevel-light: #657f8c;
+  --bevel-dark: #1d282e;
+}
+
+#calculadora #display .funcao {
+  --key-top: #4e626d;
+  --key-bottom: #364751;
+  --bevel-light: #6e8794;
+  --bevel-dark: #233138;
+}
+
+#calculadora .grid .igual {
+  --key-top: #00786b;
+  --key-bottom: #00665c;
+  --bevel-light: #49bdb0;
+  --bevel-dark: #00433b;
+  font-weight: 750;
+}
+
+@media (hover: hover) {
+  #calculadora .grid button:hover, #calculadora #display button:hover {
+    filter: brightness(1.1);
+  }
+}
+
+#calculadora .grid button:active, #calculadora #display button:active {
+  filter: brightness(0.89);
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+  box-shadow: inset 0 2px 4px #0008;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #calculadora .grid button, #calculadora #display button {
+    transition: none;
+  }
+}

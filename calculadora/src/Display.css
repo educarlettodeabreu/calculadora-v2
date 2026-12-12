@@ -1,0 +1,48 @@
+#display {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) minmax(2.75rem, auto);
+  min-inline-size: 0;
+  min-block-size: 0;
+  background-color: #18201e;
+  border: 3px solid;
+  border-color: #101311 #3b4440 #3b4440 #101311;
+  border-radius: 0.32rem;
+  box-shadow: inset 0 3px 8px #0009;
+}
+
+#display > p, #display > .display-value {
+  grid-column: 1 / -1;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0.45rem clamp(0.65rem, 2.6vw, 1.3rem);
+  color: #d5f6e7;
+  font-family: ui-monospace, monospace;
+  font-size: clamp(1.6rem, 6vw, 4rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  text-align: right;
+}
+
+#display > .funcao {
+  min-width: 0;
+  font-size: clamp(0.78rem, 2.2vw, 1rem);
+  font-weight: 650;
+}
+
+#btn  { grid-area: 2 / 1 / 3 / 3; }
+#C    { grid-area: 2 / 3 / 3 / 4; }
+#BACK { grid-area: 2 / 4 / 3 / 5; }
+
+@media (min-width: 760px) {
+  #C    { grid-area: 2 / 1 / 3 / 3; }
+  #BACK { grid-area: 2 / 3 / 3 / 5; }
+}
+
+/* O visor recebe foco ao restaurar uma conta, mas não é um controle. */
+#valor-display:focus { outline: none; }
